@@ -85,7 +85,7 @@ class SchoolAccountSeeder extends Seeder
         $user = User::updateOrCreate(
             ['email' => $email],
             [
-                '   ame'     => "{$fname} {$lname}",
+                'name'     => "{$fname} {$lname}",
                 'role'     => 'faculty',
                 'password' => Hash::make('password'),
                 'status'   => 'active',
