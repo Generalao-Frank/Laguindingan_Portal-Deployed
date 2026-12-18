@@ -29,9 +29,10 @@ return [
         'secret' => env('AWS_SECRET_ACCESS_KEY'),
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
-  // ✅ BAGO — para sa Tesseract OCR sa Windows
-  'tesseract' => [
-    'path' => env('TESSERACT_PATH', 'C:/Program Files/Tesseract-OCR/tesseract.exe'),
-    'tessdata' => env('TESSDATA_PREFIX', 'C:/Program Files/Tesseract-OCR/tessdata'),
+    
+ 'tesseract' => [
+    'path'     => env('TESSERACT_PATH'),
+    'tessdata' => env('TESSDATA_PREFIX'),
 ],
+'ocr_space' => ['key' => env('OCR_SPACE_API_KEY')],
 ];
