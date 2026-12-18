@@ -97,7 +97,7 @@
             <div class="qt">{{ ++$n }}. {{ $row['text'] }}</div>
             @if ($row['type'] === 'multiple-choice')
                 <div class="opts">
-                    @foreach ($row['options'] as $i => $opt)
+                    @foreach (array_values((array) ($row['options'] ?? [])) as $i => $opt)
                         @php
                             $letter = chr(97 + $i);
                             $optText = is_array($opt) ? ($opt[$letter] ?? reset($opt)) : $opt;
