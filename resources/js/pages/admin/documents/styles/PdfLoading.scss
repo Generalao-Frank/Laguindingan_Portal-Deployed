@@ -1,0 +1,56 @@
+// styles/PdfLoading.scss
+.pdf-loading-container {
+  // Keep the container styles but remove complex animations
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  background: rgba(255, 255, 255, 0.95);
+  
+  // Add a subtle animated background
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      45deg,
+      rgba(24, 144, 255, 0.03) 0%,
+      rgba(82, 196, 26, 0.03) 100%
+    );
+    animation: gradient-shift 15s ease infinite;
+  }
+}
+
+// Minimal animations
+@keyframes gradient-shift {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .pdf-loading-container {
+    padding: 20px;
+  }
+}

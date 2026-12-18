@@ -1,0 +1,120 @@
+/* ─── User Directory Page ────────────────────────────────────────────────── */
+/* Design tokens: defined here, styles handled by global _list-components.scss */
+
+.user-directory {
+    --ud-accent: var(--brand-500, #2196f3);
+    --ud-accent-soft: rgba(33, 150, 243, 0.14);
+    color: var(--ud-text);
+}
+
+/* ─── Light Theme ──────────────────────────────────────────────────────── */
+
+body.portal-theme--light {
+    .user-directory {
+        --ud-surface: #ffffff;
+        --ud-surface-alt: rgba(248, 250, 252, 0.64);
+        --ud-border: rgba(226, 232, 240, 0.88);
+        --ud-title: #111827;
+        --ud-text: #1f2937;
+        --ud-muted: rgba(71, 85, 105, 0.76);
+
+        /* ── Map to global variables ── */
+        --row-border: var(--ud-border);
+        --row-surface: var(--ud-surface-alt);
+        --row-title: var(--ud-title);
+        --row-muted: var(--ud-muted);
+        --row-accent: var(--ud-accent);
+
+        --card-border: var(--ud-border);
+        --card-surface: var(--ud-surface);
+        --card-title: var(--ud-title);
+        --card-muted: var(--ud-muted);
+
+        --meta-border: var(--ud-border);
+        --meta-surface: var(--ud-surface-alt);
+        --meta-text: var(--ud-muted);
+
+        --pagination-border: var(--ud-border);
+        --pagination-text: var(--ud-text);
+        --pagination-accent: var(--ud-accent);
+    }
+}
+
+/* ─── Dark Theme ───────────────────────────────────────────────────────── */
+
+body.portal-theme--dark {
+    .user-directory {
+        --ud-surface: rgba(15, 23, 42, 0.78);
+        --ud-surface-alt: rgba(30, 41, 59, 0.52);
+        --ud-border: rgba(255, 255, 255, 0.08);
+        --ud-title: #f8fafc;
+        --ud-text: #e2e8f0;
+        --ud-muted: rgba(226, 232, 240, 0.64);
+
+        /* ── Map to global variables ── */
+        --row-border: var(--ud-border);
+        --row-surface: var(--ud-surface-alt);
+        --row-title: var(--ud-title);
+        --row-muted: var(--ud-muted);
+        --row-accent: var(--ud-accent);
+
+        --card-border: var(--ud-border);
+        --card-surface: var(--ud-surface);
+        --card-title: var(--ud-title);
+        --card-muted: var(--ud-muted);
+
+        --meta-border: var(--ud-border);
+        --meta-surface: var(--ud-surface-alt);
+        --meta-text: var(--ud-muted);
+
+        --pagination-border: var(--ud-border);
+        --pagination-text: var(--ud-text);
+        --pagination-accent: var(--ud-accent);
+    }
+}
+
+/* ─── Toolbar Actions ──────────────────────────────────────────────────── */
+
+.user-directory__toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-directory__filter {
+    min-width: 150px;
+
+    .ant-select-selector {
+        border-radius: 10px !important;
+        border-color: var(--control-border, rgba(71, 85, 105, 0.88)) !important;
+        background: var(--control-surface, rgba(15, 23, 42, 0.88)) !important;
+        color: var(--control-text, var(--ud-text)) !important;
+    }
+
+    .ant-select-arrow,
+    .ant-select-selection-placeholder {
+        color: var(--control-muted, var(--ud-muted));
+    }
+}
+
+/* ─── Responsive ────────────────────────────────────────────────────────── */
+
+@media (max-width: 991px) {
+    .user-directory__toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .user-directory__search {
+        max-width: none;
+    }
+
+    .user-directory__toolbar-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .user-directory__filter {
+        flex: 1;
+    }
+}

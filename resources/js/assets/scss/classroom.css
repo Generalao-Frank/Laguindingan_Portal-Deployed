@@ -1,0 +1,99 @@
+.classroom-card {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  background: #fff;
+  position: relative;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+.classroom-card .title-header {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 0, 255, 0.39), rgba(59, 245, 245, 0.6));
+  padding: 20px;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+.classroom-card .menu-actions-button {
+  position: absolute;
+  right: 10px;
+  top: 20px;
+}
+.classroom-card .footer-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-top: 1px solid #e6e6e6;
+}
+.classroom-card .footer-card small {
+  color: #8a8a8a !important;
+  font-size: 11px;
+}
+.classroom-card .class-details {
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+  background: rgba(0, 0, 0, 0.43);
+  padding: 20px;
+  border-radius: 0px 20px 20px 0px;
+  color: #fff !important;
+}
+.classroom-card .class-details p {
+  color: #fff !important;
+  line-height: 1px;
+}
+
+.title-header h4 {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  padding-right: 26px;
+  font-size: 21px;
+  font-weight: bold;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  margin-bottom: 16px;
+  color: #fff !important;
+}
+
+.classroom-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.classroom-title {
+  margin: 0;
+  flex: 1;
+}
+
+.classroom-details {
+  flex: 1;
+}
+
+.classroom-details p {
+  margin-bottom: 8px;
+}
+
+.classroom-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.classroom-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.menu-actions-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}/*# sourceMappingURL=classroom.css.map */

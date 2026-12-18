@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php -r ' *)",
+      "Bash(php artisan tinker '--execute= *)",
+      "Bash(./gradlew clean *)",
+      "Bash(pkill -f \"vite\")",
+      "Bas h(npm run *)",
+      "Bash(php -l app/Http/Controllers/API/GlobalController.php)",
+      "Bash(awk:*)",
+      "Bash(grep:*)",
+      "Bash(sed:*)",
+      "Bash(cat:*)",
+      "Bash(ls:*)",
+      "Bash(rg:*)",
+      "Bash(find:*)",
+      "Read(//private/tmp/**)",
+      "Bash(curl -sS -w '\\\\nHTTP %{http_code}\\\\n' -X POST -H 'Authorization: Bearer __TRACKED_VAR__' -H 'Accept: application/json' -F class_id=2024-2025-araling-panlipunan-grade-1-sampaguita -F 'title=Smoke test no quiz' -F instructions=hello -F points=100 -F is_published=true -F type=written-work -F quarter=first http://127.0.0.1:8000/api/faculties/store-classwork)",
+      "Bash(curl -s -X POST -H 'Authorization: Bearer __TRACKED_VAR__' -H 'Accept: application/json' -F 'title=Save check quiz' -F description=smoke -F total_points=1 -F subject_id=5 -F questions[0][id]=__TRACKED_VAR__ -F questions[0][points]=1 http://127.0.0.1:8000/api/quizzes)",
+      "Bash(python3 -c \"import json,sys; print\\(str\\(json.load\\(sys.stdin\\).get\\('error'\\)\\)[:200]\\)\")"
+    ]
+  }
+}

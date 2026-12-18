@@ -1,0 +1,249 @@
+/**
+ * DepEd Class Record.
+ *
+ * The table is intentionally dense — a teacher needs to see a whole quarter at
+ * once — so the learner column is pinned and everything else scrolls sideways
+ * inside its own container, never the page.
+ */
+
+.class-record {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .cr-card {
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+
+        &--head .ant-card-body {
+            padding-bottom: 12px;
+        }
+    }
+
+    .cr-title {
+        margin-bottom: 2px !important;
+    }
+
+    .cr-weights {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+
+        .ant-tag {
+            margin: 0;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            border: none;
+
+            &.type-ww {
+                background: #dbeafe;
+                color: #1d4ed8;
+            }
+            &.type-pt {
+                background: #ede9fe;
+                color: #6d28d9;
+            }
+            &.type-qa {
+                background: #ffedd5;
+                color: #c2410c;
+            }
+        }
+    }
+
+    .cr-actions {
+        display: flex;
+        justify-content: flex-end;
+
+        @media (max-width: 991px) {
+            justify-content: flex-start;
+        }
+    }
+
+    .cr-share {
+        margin-top: 12px;
+
+        code {
+            word-break: break-all;
+        }
+    }
+
+    .cr-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+
+    .cr-summary strong {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .cr-empty {
+        padding: 32px 0;
+    }
+}
+
+/* ── Table ──────────────────────────────────────────────────────────── */
+
+.cr-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.cr-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: max-content;
+    min-width: 100%;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+
+    th,
+    td {
+        border-right: 1px solid #e2e8f0;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 6px 8px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    thead th {
+        background: #f8fafc;
+        font-weight: 700;
+        color: #0f172a;
+        position: relative;
+    }
+
+    /* The learner column stays put while the score columns scroll. */
+    .cr-sticky {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: #ffffff;
+        text-align: left;
+        border-right: 2px solid #cbd5e1;
+    }
+
+    thead .cr-sticky {
+        z-index: 3;
+        background: #f1f5f9;
+    }
+
+    .cr-th--name {
+        min-width: 220px;
+        font-size: 12px;
+        letter-spacing: 0.4px;
+    }
+
+    .cr-th--band {
+        font-size: 11px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        background: #eef2ff;
+
+        &.type-ww {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        &.type-pt {
+            background: #ede9fe;
+            color: #5b21b6;
+        }
+        &.type-qa {
+            background: #ffedd5;
+            color: #9a3412;
+        }
+    }
+
+    .cr-th--item {
+        min-width: 34px;
+        font-weight: 600;
+        color: #475569;
+        cursor: help;
+    }
+
+    .cr-th--sub {
+        min-width: 46px;
+        font-size: 11px;
+        color: #334155;
+        background: #f1f5f9;
+    }
+
+    /* Highest Possible Score strip — reference numbers, not data. */
+    .cr-th--hps {
+        font-size: 11px;
+        font-weight: 600;
+        color: #64748b;
+        background: #f8fafc;
+    }
+
+    tbody tr:nth-child(even) td:not(.cr-sticky) {
+        background: #fcfdff;
+    }
+
+    tbody tr:hover td {
+        background: #f0f9ff;
+    }
+
+    .cr-cell--name {
+        display: table-cell;
+
+        .cr-name {
+            display: block;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .cr-lrn {
+            display: block;
+            font-size: 10px;
+            color: #94a3b8;
+        }
+    }
+
+    .cr-cell--score {
+        min-width: 34px;
+
+        &.is-blank {
+            color: #cbd5e1;
+        }
+
+        &[data-low="true"] {
+            color: #dc2626;
+            font-weight: 600;
+        }
+    }
+
+    .cr-cell--total,
+    .cr-cell--ps,
+    .cr-cell--ws {
+        background: #f8fafc;
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .cr-cell--grade {
+        font-weight: 700;
+
+        &.is-strong {
+            font-size: 13px;
+            background: #f8fafc;
+        }
+    }
+
+    .cr-cell--descriptor {
+        font-size: 11px;
+        color: #475569;
+        white-space: normal;
+        min-width: 140px;
+    }
+
+    &--summary .cr-th--sub {
+        min-width: 92px;
+    }
+}

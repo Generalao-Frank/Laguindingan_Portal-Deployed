@@ -1,0 +1,330 @@
+.classwork-board {
+  padding: 24px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(22, 119, 255, 0.08), transparent 22%),
+    linear-gradient(180deg, #f8fafc 0%, #f4f7fb 100%);
+
+  &__hero {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1677ff;
+  }
+
+  &__heading {
+    margin-bottom: 6px !important;
+  }
+
+  &__subtext {
+    max-width: 720px;
+    display: inline-block;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+
+    @media (max-width: 992px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 576px) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.stat-card {
+  border-radius: 20px !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05) !important;
+  overflow: hidden;
+
+  .ant-card-body {
+    padding: 18px !important;
+  }
+
+  &__label {
+    display: block;
+    margin-bottom: 8px;
+    color: #667085;
+    font-size: 14px;
+  }
+
+  &__value {
+    margin: 0 !important;
+  }
+
+  &--blue {
+    background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+  }
+
+  &--green {
+    background: linear-gradient(180deg, #ffffff 0%, #f3fcf5 100%);
+  }
+
+  &--orange {
+    background: linear-gradient(180deg, #ffffff 0%, #fff8f1 100%);
+  }
+
+  &--purple {
+    background: linear-gradient(180deg, #ffffff 0%, #f7f5ff 100%);
+  }
+}
+
+.classwork-list-card {
+  border-radius: 24px !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06) !important;
+
+  .ant-card-head {
+    border-bottom: 1px solid #eef2f7 !important;
+  }
+
+  .ant-card-head-title {
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .ant-card-body {
+    padding: 20px !important;
+  }
+}
+
+.classwork-list {
+  min-height: 100px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  border-radius: 18px;
+
+  &.is-dragging-over {
+    background: #f8fbff;
+  }
+}
+
+.classwork-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e7ecf3;
+  border-radius: 20px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.045);
+  transform-origin: center center;
+  backface-visibility: hidden;
+
+  &.is-dragging {
+    border-color: #cfe2ff;
+  }
+
+  @media (max-width: 992px) {
+    flex-direction: column;
+  }
+
+  &__main {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  &__handle {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #f2f4f7;
+    color: #667085;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    transition: all 0.2s ease;
+    margin-top: 2px;
+
+    &:hover {
+      background: #eaf2ff;
+      color: #1677ff;
+    }
+  }
+
+  &__icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+
+    &.type-ww {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      color: #2563eb;
+    }
+
+    &.type-pt {
+      background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%);
+      color: #0891b2;
+    }
+
+    &.type-qa {
+      background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+      color: #7c3aed;
+    }
+
+
+
+    &.type-default {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      color: #475569;
+    }
+  }
+
+  &__content {
+    min-width: 0;
+    flex: 1;
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  &__code {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  &__due-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 26px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+
+    &.due-overdue {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+
+    &.due-today {
+      background: #fff1f2;
+      color: #e11d48;
+    }
+
+    &.due-warning {
+      background: #fff7ed;
+      color: #ea580c;
+    }
+
+    &.due-upcoming {
+      background: #eff6ff;
+      color: #2563eb;
+    }
+
+    &.due-safe {
+      background: #ecfdf3;
+      color: #059669;
+    }
+  }
+
+  &__title {
+    margin: 0 0 6px !important;
+    font-size: 18px !important;
+    line-height: 1.35 !important;
+  }
+
+  &__desc {
+    margin-bottom: 8px !important;
+    color: #667085;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: #667085;
+    font-size: 13px;
+  }
+
+  &__progress {
+    margin-top: 12px;
+  }
+
+  &__progress-label {
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475467;
+  }
+
+  &__right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    min-width: 220px;
+
+    @media (max-width: 992px) {
+      width: 100%;
+      min-width: 0;
+      align-items: flex-start;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+.soft-tag {
+  border-radius: 999px !important;
+  padding-inline: 10px !important;
+  border: 1px solid #dbeafe !important;
+  background: #f8fbff !important;
+  color: #1d4ed8 !important;
+  font-weight: 600;
+}
+
+body.dragging-classwork .classwork-row__handle {
+  cursor: grabbing !important;
+}

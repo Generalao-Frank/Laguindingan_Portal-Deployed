@@ -1,0 +1,403 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Admin Analytics Dashboard — theme-aware masonry board (.adm-*)
+   Uses the app portal tokens (--app-card-bg / --text-body / --text-muted / …)
+   so light, dark, and translucent themes all render correctly.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.adm-board {
+    /* Solid tooltip surface per theme (charts float above translucent cards) */
+    --adm-tip-bg: #101a2e;
+}
+
+body.portal-theme--light .adm-board {
+    --adm-tip-bg: #ffffff;
+}
+
+/* ── Wide hero chart card above the masonry ────────────────────────────── */
+.adm-hero-card {
+    margin-bottom: 16px !important;
+
+    .ant-card-body { padding-top: 12px; }
+}
+
+.adm-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+/* ── Masonry: cards fall into the shortest column at natural height ─────── */
+.adm-masonry {
+    column-count: 3;
+    column-gap: 16px;
+
+    @media (max-width: 1499px) { column-count: 2; }
+    @media (max-width: 850px)  { column-count: 1; }
+
+    &__item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        -webkit-column-break-inside: avoid;
+        display: block;
+        width: 100%;
+        margin: 0 0 16px;
+
+        > .ant-card {
+            margin: 0 !important;
+            width: 100%;
+            height: auto !important;
+        }
+    }
+}
+
+/* ── Recharts theming fallback (inline contentStyle is primary) ─────────── */
+.adm-board {
+    .recharts-default-tooltip {
+        background: var(--adm-tip-bg) !important;
+        border: 1px solid var(--app-card-border, rgba(148, 163, 184, 0.25)) !important;
+        border-radius: 10px;
+    }
+
+    .recharts-tooltip-label { color: var(--text-muted, #94a3b8) !important; }
+    .recharts-tooltip-item  { color: var(--text-body, #e2e8f0) !important; }
+    .recharts-text          { fill:  var(--text-muted, #94a3b8); }
+}
+
+/* ── Donut with centered figure ─────────────────────────────────────────── */
+.adm-donut {
+    position: relative;
+
+    &__center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+
+        strong {
+            font-size: 26px;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--text-body, #e2e8f0);
+        }
+
+        span {
+            font-size: 11px;
+            color: var(--text-muted, rgba(148, 163, 184, 0.85));
+        }
+    }
+}
+
+/* ── Legend rows under donuts / stacked bars ────────────────────────────── */
+.adm-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 12px;
+
+    &__row {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 12.5px;
+        color: var(--text-muted, rgba(148, 163, 184, 0.9));
+
+        strong {
+            margin-left: auto;
+            font-weight: 700;
+            color: var(--text-body, #e2e8f0);
+        }
+    }
+
+    &__dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        flex-shrink: 0;
+    }
+}
+
+/* ── "vs previous quarter" delta pill inside KPI tiles ─────────────────── */
+.adm-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-left: 8px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    font-style: normal;
+    vertical-align: middle;
+    cursor: help;
+
+    .anticon { font-size: 9px; }
+
+    &--up   { background: rgba(34, 197, 94, 0.16); color: #22c55e; }
+    &--down { background: rgba(239, 68, 68, 0.16); color: #ef4444; }
+    &--flat {
+        background: var(--app-card-bg-hover, rgba(148, 163, 184, 0.16));
+        color: var(--text-muted, rgba(148, 163, 184, 0.85));
+    }
+}
+
+/* ── Attendance heatmap (12 weeks × weekdays) ───────────────────────────── */
+.adm-heatmap {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+
+    &__days {
+        display: grid;
+        grid-template-rows: repeat(7, 14px);
+        gap: 3px;
+        flex-shrink: 0;
+
+        span {
+            font-size: 9.5px;
+            line-height: 14px;
+            color: var(--text-muted, rgba(148, 163, 184, 0.75));
+        }
+    }
+
+    &__weeks {
+        display: flex;
+        gap: 3px;
+        overflow-x: auto;
+        padding-bottom: 2px;
+    }
+
+    &__week {
+        display: grid;
+        grid-template-rows: repeat(7, 14px);
+        gap: 3px;
+    }
+
+    &__cell {
+        width: 14px;
+        height: 14px;
+        border-radius: 4px;
+        display: inline-block;
+
+        &.is-empty {
+            background: var(--app-card-bg-hover, rgba(148, 163, 184, 0.1));
+        }
+
+        &.is-future {
+            background: transparent;
+            border: 1px dashed var(--app-card-border, rgba(148, 163, 184, 0.16));
+        }
+    }
+
+    &__legend {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: 10px;
+        font-size: 11px;
+        color: var(--text-muted, rgba(148, 163, 184, 0.8));
+
+        span:first-child { margin-right: 2px; }
+        span:last-child  { margin-left: 2px; }
+    }
+}
+
+/* ── Generic people/class list rows (replaces antd List for theming) ────── */
+.adm-list {
+    display: flex;
+    flex-direction: column;
+
+    &__row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 2px;
+        border-bottom: 1px dashed var(--app-card-border, rgba(148, 163, 184, 0.18));
+
+        &:last-child { border-bottom: 0; }
+
+        &--click {
+            cursor: pointer;
+            border-radius: 10px;
+            transition: background 0.15s ease;
+
+            &:hover,
+            &:focus-visible {
+                background: var(--app-card-bg-hover, rgba(148, 163, 184, 0.08));
+            }
+        }
+    }
+
+    &__body {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+
+        strong {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-body, #e2e8f0);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        span {
+            font-size: 12px;
+            color: var(--text-muted, rgba(148, 163, 184, 0.85));
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    &__aside {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+}
+
+/* ── Progress list (lowest attendance) ──────────────────────────────────── */
+.adm-bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    &__row { min-width: 0; }
+
+    &__head {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 12.5px;
+        color: var(--text-body, #e2e8f0);
+
+        em {
+            font-style: normal;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        strong { font-weight: 700; }
+    }
+
+    &__sub {
+        font-size: 11.5px;
+        color: var(--text-muted, rgba(148, 163, 184, 0.8));
+    }
+
+    .ant-progress { margin: 2px 0 0 !important; }
+}
+
+/* ── Classwork pipeline meters ──────────────────────────────────────────── */
+.adm-meter {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    &__row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12.5px;
+        color: var(--text-muted, rgba(148, 163, 184, 0.9));
+
+        > span:first-child { flex: 0 0 76px; }
+        .ant-progress { flex: 1; margin: 0 !important; }
+
+        strong {
+            flex: 0 0 auto;
+            min-width: 30px;
+            text-align: right;
+            color: var(--text-body, #e2e8f0);
+            font-weight: 700;
+        }
+    }
+}
+
+/* ── Quick links ────────────────────────────────────────────────────────── */
+.adm-quick-links {
+    display: grid;
+    gap: 10px;
+}
+
+.adm-quick-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 14px;
+    border-radius: 13px;
+    border: 1px solid var(--app-card-border, rgba(148, 163, 184, 0.18));
+    background: var(--app-card-bg-hover, rgba(148, 163, 184, 0.06));
+    color: var(--text-body, #e2e8f0);
+    transition: all 0.18s ease;
+
+    &:hover {
+        border-color: var(--brand-400, #42a5f5);
+        color: var(--text-body, #e2e8f0);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(2, 6, 23, 0.16);
+    }
+
+    > .anticon {
+        font-size: 18px;
+        color: var(--brand-400, #42a5f5);
+    }
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.25;
+        min-width: 0;
+
+        strong { font-size: 13px; font-weight: 600; }
+
+        small {
+            font-size: 11.5px;
+            color: var(--text-muted, rgba(148, 163, 184, 0.8));
+        }
+    }
+
+    > .anticon:last-child {
+        margin-left: auto;
+        font-size: 12px;
+        color: var(--text-muted, rgba(148, 163, 184, 0.7));
+    }
+}
+
+/* ── Small stat couplets inside cards (e.g. risk totals) ────────────────── */
+.adm-mini-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+
+    &__cell {
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--app-card-border, rgba(148, 163, 184, 0.16));
+        background: var(--app-card-bg-hover, rgba(148, 163, 184, 0.06));
+
+        strong {
+            display: block;
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--text-body, #e2e8f0);
+        }
+
+        span {
+            font-size: 11.5px;
+            color: var(--text-muted, rgba(148, 163, 184, 0.85));
+        }
+    }
+}

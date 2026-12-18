@@ -1,0 +1,378 @@
+:root {
+    --lcs-blue: #2e3192;
+    --lcs-blue-dark: #232670;
+    --lcs-blue-light: #4f52b8;
+    --lcs-red: #ed1c24;
+    --lcs-gold: #fdb913;
+
+    --lcs-ink: #1a1d2e;
+    --lcs-body: #374151;
+    --lcs-muted: #6b7280;
+    --lcs-line: #e5e7eb;
+    --lcs-surface: #ffffff;
+    --lcs-canvas: #f4f5f9;
+
+    --brand-400: var(--lcs-blue-light);
+    --brand-500: var(--lcs-blue);
+    --brand-600: var(--lcs-blue-dark);
+    --text-body: var(--lcs-body);
+    --text-muted: var(--lcs-muted);
+    --text-muted-2: var(--lcs-muted);
+
+    // The empty-state box is white in every theme, so its caption must be dark
+    // ink. The portal default inherits a near-white dark-theme muted colour,
+    // which left the text invisible against the box.
+    --empty-description: var(--lcs-body);
+    --empty-detail: var(--lcs-muted);
+    --empty-title: var(--lcs-ink);
+}
+
+.ant-empty .ant-empty-description {
+    color: var(--lcs-body) !important;
+}
+
+body[class*="portal-theme--"] .ant-empty:not(.app-empty) .ant-empty-description {
+    color: var(--lcs-body) !important;
+}
+
+body.portal-theme--light {
+    --empty-description: var(--lcs-body);
+    --empty-detail: var(--lcs-muted);
+    --empty-title: var(--lcs-ink);
+    --blue-500: var(--lcs-blue);
+    --blue-600: var(--lcs-blue-dark);
+    --blue-700: var(--lcs-blue-dark);
+    --brand-400: var(--lcs-blue-light);
+    --brand-500: var(--lcs-blue);
+    --brand-600: var(--lcs-blue-dark);
+    --brand-700: var(--lcs-blue-dark);
+    --portal-page-bg: var(--lcs-canvas);
+    --text-body: var(--lcs-body);
+    --text-muted: var(--lcs-muted);
+    --text-muted-2: var(--lcs-muted);
+    --table-text: var(--lcs-ink);
+    --table-muted: var(--lcs-muted);
+    background: var(--lcs-canvas);
+}
+
+body {
+    background: var(--lcs-canvas);
+    color: var(--lcs-body);
+}
+
+.app-shell {
+    min-height: 100vh;
+    background: var(--lcs-canvas);
+
+    &__sider {
+        background: var(--lcs-blue) !important;
+        border-right: 1px solid var(--lcs-blue-dark);
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    &__body {
+        background: var(--lcs-canvas);
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        height: 56px;
+        padding: 0 20px;
+        background: var(--lcs-surface);
+        border-bottom: 1px solid var(--lcs-line);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+    }
+
+    &__header-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    &__mobile-title {
+        font-weight: 700;
+        color: var(--lcs-ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    &__icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--lcs-blue);
+        font-size: 18px;
+        cursor: pointer;
+        transition:
+            background 0.18s ease,
+            color 0.18s ease,
+            transform 0.18s ease;
+
+        .anticon {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        &:hover {
+            background: rgba(46, 49, 146, 0.1);
+            color: var(--lcs-blue-dark);
+        }
+
+        &:active {
+            transform: scale(0.92);
+            background: rgba(46, 49, 146, 0.16);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--lcs-blue-light);
+            outline-offset: 2px;
+        }
+    }
+
+    &__user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 4px 10px 4px 4px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: transparent;
+        cursor: pointer;
+        transition: background 0.15s ease;
+
+        &:hover {
+            background: var(--lcs-canvas);
+        }
+    }
+
+    &__avatar {
+        background: var(--lcs-blue);
+        color: #fff;
+        font-weight: 700;
+        flex: none;
+    }
+
+    &__user-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+        text-align: left;
+
+        strong {
+            font-size: 13px;
+            color: var(--lcs-ink);
+        }
+
+        .ant-typography {
+            font-size: 11px;
+        }
+    }
+
+    &__content {
+        padding: 20px;
+        min-height: calc(100vh - 56px);
+    }
+
+    &__drawer .ant-drawer-body {
+        background: var(--lcs-blue);
+    }
+}
+
+.app-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+
+    &__logo {
+        width: 36px;
+        height: 36px;
+        object-fit: contain;
+        flex: none;
+        background: #fff;
+        border-radius: 50%;
+        padding: 2px;
+    }
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.25;
+        min-width: 0;
+
+        strong {
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        span {
+            font-size: 10.5px;
+            color: rgba(255, 255, 255, 0.72);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+}
+
+.app-shell__sider,
+.app-shell__drawer {
+    .ant-menu {
+        background: transparent;
+        border-inline-end: none;
+        padding: 8px;
+        color: rgba(255, 255, 255, 0.86);
+    }
+
+    .ant-menu-item {
+        height: 40px;
+        line-height: 40px;
+        margin: 2px 0;
+        border-radius: 8px;
+        color: rgba(255, 255, 255, 0.86);
+
+        .anticon {
+            font-size: 16px;
+        }
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.12) !important;
+            color: #fff !important;
+        }
+
+        &.ant-menu-item-selected {
+            background: #fff !important;
+            color: var(--lcs-blue) !important;
+            font-weight: 600;
+
+            .anticon {
+                color: var(--lcs-blue) !important;
+            }
+        }
+    }
+}
+
+.app-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding: 16px 20px;
+    background: var(--lcs-surface);
+    border: 1px solid var(--lcs-line);
+    border-left: 4px solid var(--lcs-blue);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(26, 29, 46, 0.06);
+
+    // Legacy portal styling drew a gradient underline accent — the left
+    // brand bar replaces it.
+    &::after {
+        display: none;
+    }
+
+    h1,
+    h2,
+    .app-page-title,
+    .app-page-intro h2.ant-typography {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.2px;
+        line-height: 1.25;
+        color: var(--lcs-ink);
+    }
+
+    .app-page-intro {
+        min-width: 0;
+
+        span.ant-typography {
+            margin-top: 4px;
+            font-size: 13px;
+            color: var(--lcs-muted);
+        }
+    }
+
+    .app-page-badge .ant-badge-count {
+        height: 22px;
+        padding: 0 10px;
+        background: rgba(46, 49, 146, 0.1);
+        color: var(--lcs-blue);
+        box-shadow: none;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 22px;
+    }
+
+    .app-page-tools .ant-btn {
+        height: 36px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+}
+
+@media (max-width: 767px) {
+    .app-page-header {
+        padding: 14px 16px;
+
+        h1,
+        h2,
+        .app-page-title,
+        .app-page-intro h2.ant-typography {
+            font-size: 19px;
+        }
+    }
+}
+
+.ant-card {
+    border: 1px solid var(--lcs-line);
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.ant-table-thead > tr > th {
+    background: var(--lcs-canvas) !important;
+    color: var(--lcs-ink) !important;
+    font-weight: 600;
+    border-bottom: 1px solid var(--lcs-line) !important;
+}
+
+.ant-btn-primary {
+    background: var(--lcs-blue);
+    border-color: var(--lcs-blue);
+
+    &:not(:disabled):hover {
+        background: var(--lcs-blue-light) !important;
+        border-color: var(--lcs-blue-light) !important;
+    }
+}
+
+@media (max-width: 991px) {
+    .app-shell__content {
+        padding: 14px;
+    }
+}

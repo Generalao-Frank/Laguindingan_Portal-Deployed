@@ -1,0 +1,165 @@
+/* ─── Full-width classroom rows ───────────────────────────────────────────
+   The board is a plain list now: one wide row per class, led by a large
+   subject icon. No cover art, no per-card chart, no context menu. */
+.classroom-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.classroom-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: var(--app-card-bg, #fff);
+    border: 1px solid var(--app-card-border, rgba(226, 232, 240, 0.92));
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    cursor: pointer;
+    transition: transform 160ms ease, box-shadow 160ms ease,
+        border-color 160ms ease;
+
+    &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 26px rgba(15, 23, 42, 0.09);
+        border-color: var(--brand-500, #2196f3);
+    }
+
+    &__icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 72px;
+        height: 72px;
+        border-radius: 22px;
+        font-size: 34px;
+        color: #fff;
+        background: linear-gradient(
+            135deg,
+            var(--brand-500, #2196f3),
+            var(--brand-700, #1769aa)
+        );
+        box-shadow: 0 10px 22px
+            color-mix(in srgb, var(--brand-500, #2196f3) 34%, transparent);
+    }
+
+    &__main {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+    }
+
+    &__titles {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    &__title {
+        margin: 0 !important;
+        font-size: 18px !important;
+        color: var(--app-card-title, var(--text-dark, #0f172a));
+    }
+
+    &__code {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        padding: 2px 8px;
+        border-radius: 999px;
+        color: var(--brand-600, #1769aa);
+        background: color-mix(
+            in srgb,
+            var(--brand-500, #2196f3) 12%,
+            transparent
+        );
+    }
+
+    &__subtitle {
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+
+    &__meta {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        color: var(--text-muted);
+        font-size: 12.5px;
+
+        span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+    }
+
+    &__faculty {
+        gap: 8px !important;
+    }
+
+    &__stats {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+    }
+
+    &__stat {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1px;
+        min-width: 62px;
+        color: var(--text-muted);
+
+        .anticon {
+            font-size: 15px;
+            color: var(--brand-500, #2196f3);
+        }
+
+        strong {
+            font-size: 16px;
+            color: var(--app-card-title, var(--text-dark, #0f172a));
+        }
+
+        span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+    }
+
+    @media (max-width: 992px) {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 14px;
+
+        &__stats {
+            grid-column: 1 / -1;
+            justify-content: space-between;
+        }
+
+        &__open {
+            grid-column: 1 / -1;
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 560px) {
+        &__icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            font-size: 26px;
+        }
+    }
+}
+
+body.portal-theme--dark .classroom-row {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}

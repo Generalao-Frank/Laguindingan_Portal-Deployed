@@ -1,0 +1,813 @@
+/* ===================================== */
+/* 🎓 EXAM REQUEST ANIMATIONS           */
+/* ===================================== */
+@keyframes slideInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateY(-50%) translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(-50%) translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(24, 144, 255, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(24, 144, 255, 0);
+    }
+}
+
+@keyframes glow-bubble {
+    0%, 100% {
+        box-shadow:
+            0 12px 32px rgba(0, 0, 0, 0.15),
+            0 4px 8px rgba(0, 0, 0, 0.1),
+            0 0 20px rgba(24, 144, 255, 0.3),
+            0 0 40px rgba(24, 144, 255, 0.1);
+    }
+    50% {
+        box-shadow:
+            0 12px 32px rgba(0, 0, 0, 0.15),
+            0 4px 8px rgba(0, 0, 0, 0.1),
+            0 0 40px rgba(24, 144, 255, 0.6),
+            0 0 60px rgba(24, 144, 255, 0.3);
+    }
+}
+
+@keyframes pulse-border {
+    0%, 100% {
+        border-color: var(--exam-request-primary);
+        box-shadow:
+            0 12px 32px rgba(0, 0, 0, 0.15),
+            0 4px 8px rgba(0, 0, 0, 0.1),
+            0 0 20px rgba(24, 144, 255, 0.3),
+            0 0 40px rgba(24, 144, 255, 0.1),
+            inset 0 0 0 2px rgba(24, 144, 255, 0.3);
+    }
+    50% {
+        border-color: rgba(24, 144, 255, 0.8);
+        box-shadow:
+            0 12px 32px rgba(0, 0, 0, 0.15),
+            0 4px 8px rgba(0, 0, 0, 0.1),
+            0 0 40px rgba(24, 144, 255, 0.6),
+            0 0 60px rgba(24, 144, 255, 0.3),
+            inset 0 0 0 2px rgba(24, 144, 255, 0.6);
+    }
+}
+
+/* ===================================== */
+/* 🌈 THEME VARIABLES                   */
+/* ===================================== */
+:root,
+[data-theme="light"] {
+    --exam-request-primary: #1890ff;
+    --exam-request-primary-dark: #1765ad;
+    --exam-request-primary-light: #40a9ff;
+    --exam-request-text: #0f172a;
+    --exam-request-text-secondary: #475569;
+    --exam-request-bg: #ffffff;
+    --exam-request-bg-layout: #f8fafc;
+    --exam-request-bg-primary: #e6f7ff;
+    --exam-request-border: #e2e8f0;
+    --exam-request-border-secondary: #f0f0f0;
+    --exam-request-scrollbar: #cbd5e1;
+    --exam-request-scrollbar-hover: #94a3b8;
+    --exam-request-shadow-primary: rgba(24, 144, 255, 0.18);
+    --exam-request-shadow-primary-hover: rgba(24, 144, 255, 0.3);
+    --exam-request-shadow-dark: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+    --exam-request-primary: #177ddc;
+    --exam-request-primary-dark: #1765ad;
+    --exam-request-primary-light: #3c9ae8;
+    --exam-request-text: #f1f5f9;
+    --exam-request-text-secondary: #cbd5e1;
+    --exam-request-bg: #1a202c;
+    --exam-request-bg-layout: #2d3748;
+    --exam-request-bg-primary: #1e3a5f;
+    --exam-request-border: #4a5568;
+    --exam-request-border-secondary: #2d3748;
+    --exam-request-scrollbar: #4a5568;
+    --exam-request-scrollbar-hover: #718096;
+    --exam-request-shadow-primary: rgba(24, 144, 255, 0.15);
+    --exam-request-shadow-primary-hover: rgba(24, 144, 255, 0.25);
+    --exam-request-shadow-dark: rgba(0, 0, 0, 0.45);
+}
+
+/* ===================================== */
+/* 📌 GLOBAL STATE STYLES               */
+/* ===================================== */
+body.exam-modal-open {
+    overflow: hidden;
+}
+
+/* ===================================== */
+/* 📦 EXAM REQUEST PANEL CONTAINER      */
+/* ===================================== */
+.exam-request-panel-container {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    /* Above antd Drawer (1000) and stacked chat windows (1100+) */
+    z-index: 1200;
+    animation: slideInRight 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.exam-request-panel-minimized {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        var(--exam-request-primary) 0%,
+        var(--exam-request-primary-dark) 100%
+    );
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    animation: pulse-border 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+    &:hover {
+        transform: scale(1.08);
+        animation: pulse-border 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    &:active {
+        transform: scale(0.96);
+    }
+}
+
+.exam-request-mute-dot {
+    position: absolute;
+    bottom: -3px;
+    right: -3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ff4d4f;
+    border: 2px solid var(--exam-request-bg);
+    box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.6);
+    animation: pulse 1.8s infinite;
+}
+
+.exam-request-panel-expanded {
+    width: 392px;
+    max-height: 620px;
+    display: flex;
+    flex-direction: column;
+    background: var(--exam-request-bg);
+    border-radius: 16px;
+    border: 1px solid var(--exam-request-border);
+    box-shadow:
+        0 12px 32px var(--exam-request-shadow-dark),
+        0 2px 6px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+
+    &:hover {
+        box-shadow:
+            0 18px 44px var(--exam-request-shadow-dark),
+            0 4px 10px rgba(0, 0, 0, 0.06);
+    }
+}
+
+/* ===================================== */
+/* 📋 EXAM REQUEST PANEL HEADER         */
+/* ===================================== */
+.exam-request-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 12px 14px 18px;
+    background: linear-gradient(
+        135deg,
+        var(--exam-request-primary) 0%,
+        var(--exam-request-primary-dark) 100%
+    );
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    flex-shrink: 0;
+    gap: 10px;
+    position: relative;
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.12);
+    }
+
+    &-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        flex: 1;
+    }
+
+    &-actions {
+        display: flex;
+        gap: 4px;
+        flex-shrink: 0;
+
+        .ant-btn {
+            color: white !important;
+            border-radius: 8px !important;
+            transition:
+                background-color 0.18s ease,
+                transform 0.18s ease !important;
+
+            &:hover {
+                background: rgba(255, 255, 255, 0.18) !important;
+                transform: translateY(-1px);
+            }
+        }
+    }
+
+    &-title {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        line-height: 1.1;
+    }
+
+    &-name {
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 0.2px;
+    }
+
+    &-subtitle {
+        font-size: 11px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.78);
+        margin-top: 3px;
+    }
+}
+
+.exam-request-indicator {
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ===================================== */
+/* 📜 EXAM REQUEST CONTENT              */
+/* ===================================== */
+.exam-request-collapse {
+    background: transparent !important;
+
+    > .ant-collapse-item {
+        background: var(--exam-request-bg-layout);
+        border: 1px solid var(--exam-request-border-secondary) !important;
+        border-radius: 12px !important;
+        margin-bottom: 8px;
+        overflow: hidden;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        &.ant-collapse-item-active {
+            border-color: var(--exam-request-primary) !important;
+            box-shadow: 0 4px 14px var(--exam-request-shadow-primary);
+        }
+    }
+
+    .ant-collapse-header {
+        padding: 10px 12px !important;
+        align-items: center !important;
+    }
+
+    .ant-collapse-content {
+        background: var(--exam-request-bg) !important;
+        border-top: 1px solid var(--exam-request-border-secondary) !important;
+    }
+
+    .ant-collapse-content-box {
+        padding: 12px !important;
+    }
+}
+
+.exam-request-content {
+    flex: 1;
+    padding: 12px 10px;
+    overflow-y: auto;
+    min-height: 0;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: var(--exam-request-scrollbar);
+        border-radius: 3px;
+        transition: background 0.2s ease;
+
+        &:hover {
+            background: var(--exam-request-scrollbar-hover);
+        }
+    }
+}
+
+/* ===================================== */
+/* 📝 EXAM REQUEST LIST & ITEMS         */
+/* ===================================== */
+.exam-request-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.exam-request-student-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 12px 12px 16px;
+    background: var(--exam-request-bg-layout);
+    border-radius: 10px;
+    border: 1px solid var(--exam-request-border-secondary);
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: var(--exam-request-primary);
+        opacity: 0.4;
+        transition: opacity 0.18s ease;
+    }
+
+    &:hover {
+        border-color: var(--exam-request-primary);
+        box-shadow: 0 4px 12px var(--exam-request-shadow-primary);
+        transform: translateX(2px);
+
+        &::before {
+            opacity: 1;
+        }
+
+        .exam-request-status-dot {
+            animation-duration: 1s;
+        }
+    }
+}
+
+.exam-request-status-dot {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--exam-request-primary);
+    box-shadow: 0 0 0 0 rgba(24, 144, 255, 0.6);
+    animation: pulse 1.8s infinite;
+    pointer-events: none;
+}
+
+.exam-request-avatar {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        var(--exam-request-primary) 0%,
+        var(--exam-request-primary-dark) 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    box-shadow:
+        0 2px 8px var(--exam-request-shadow-primary),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.12);
+}
+
+.exam-request-student-info {
+    flex: 1;
+    min-width: 0;
+    padding-right: 8px;
+}
+
+.exam-request-student-name {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--exam-request-text);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.1px;
+}
+
+.exam-request-student-message {
+    font-size: 11px;
+    color: var(--exam-request-text-secondary);
+    line-height: 1.4;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    .anticon {
+        opacity: 0.7;
+    }
+}
+
+/* ===================================== */
+/* 📚 GROUPED COLLAPSE LABEL             */
+/* ===================================== */
+.exam-request-group-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+.exam-request-group-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--exam-request-bg-primary);
+    color: var(--exam-request-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.exam-request-group-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.exam-request-group-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--exam-request-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.1px;
+}
+
+.exam-request-group-meta {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--exam-request-text-secondary);
+
+    .anticon {
+        opacity: 0.7;
+    }
+}
+
+.exam-request-group-dot {
+    opacity: 0.5;
+    margin: 0 2px;
+}
+
+.exam-request-item-action {
+    flex-shrink: 0;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+/* ===================================== */
+/* 🔘 EXAM REQUEST BUTTONS              */
+/* ===================================== */
+.exam-request-btn-small {
+    background: var(--exam-request-primary);
+    color: white;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    transition:
+        background-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px var(--exam-request-shadow-primary);
+
+    &:hover {
+        background: var(--exam-request-primary-light);
+        box-shadow: 0 4px 10px var(--exam-request-shadow-primary-hover);
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        transform: translateY(0);
+        box-shadow: 0 1px 3px var(--exam-request-shadow-primary);
+    }
+}
+
+.exam-request-btn-approve-all {
+    width: 100%;
+    margin-top: 6px;
+    background: linear-gradient(
+        135deg,
+        var(--exam-request-primary) 0%,
+        var(--exam-request-primary-dark) 100%
+    ) !important;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+}
+
+/* ===================================== */
+/* 🔔 SOUND ENABLE PROMPT                */
+/* ===================================== */
+.exam-request-sound-prompt {
+    margin: 12px;
+    padding: 10px 12px;
+    background: var(--exam-request-bg-primary);
+    border: 1px dashed var(--exam-request-primary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        transform 0.18s ease;
+
+    &:hover {
+        background: var(--exam-request-primary);
+        border-color: var(--exam-request-primary);
+        transform: translateY(-1px);
+
+        .exam-request-sound-icon,
+        .exam-request-sound-text strong,
+        .exam-request-sound-text span {
+            color: white;
+        }
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+.exam-request-sound-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(24, 144, 255, 0.18);
+    color: var(--exam-request-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    animation: pulse 2s infinite;
+    transition: color 0.18s ease;
+}
+
+.exam-request-sound-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1.3;
+    min-width: 0;
+
+    strong {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--exam-request-text);
+        transition: color 0.18s ease;
+    }
+
+    span {
+        font-size: 10.5px;
+        color: var(--exam-request-text-secondary);
+        transition: color 0.18s ease;
+    }
+}
+
+.exam-request-footer {
+    padding: 12px;
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+    border-top: 1px solid var(--exam-request-border);
+    background: var(--exam-request-bg-layout);
+}
+
+.exam-request-btn {
+    flex: 1;
+    font-weight: 500;
+    font-size: 13px;
+    height: 36px;
+    border-radius: 6px;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    &-primary {
+        background: var(--exam-request-primary);
+        color: white;
+        border: none;
+        box-shadow: 0 2px 8px var(--exam-request-shadow-primary);
+
+        &:hover {
+            background: var(--exam-request-primary-light);
+            box-shadow: 0 4px 12px var(--exam-request-shadow-primary-hover);
+            transform: translateY(-1px);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+
+    &-secondary {
+        background: var(--exam-request-bg);
+        color: var(--exam-request-text);
+        border: 1px solid var(--exam-request-border);
+
+        &:hover {
+            background: var(--exam-request-bg-layout);
+            border-color: var(--exam-request-primary);
+            color: var(--exam-request-primary);
+            box-shadow: 0 2px 8px var(--exam-request-shadow-primary);
+        }
+
+        &:active {
+            transform: scale(0.98);
+        }
+    }
+}
+
+/* ===================================== */
+/* 🔳 EXAM REQUEST MODAL                */
+/* ===================================== */
+.exam-request-modal {
+    .ant-modal-header {
+        background: linear-gradient(
+            135deg,
+            var(--exam-request-primary) 0%,
+            var(--exam-request-primary-dark) 100%
+        );
+        border: none;
+        padding: 18px 22px;
+        margin-bottom: 0;
+    }
+
+    .ant-modal-title {
+        color: white;
+        font-weight: 700;
+        font-size: 16px;
+    }
+
+    .ant-modal-close {
+        color: white;
+        opacity: 0.85;
+        transition: opacity 0.2s ease;
+
+        &:hover {
+            opacity: 1;
+            background: rgba(255, 255, 255, 0.15);
+        }
+    }
+
+    .ant-modal-content {
+        background: var(--exam-request-bg);
+        border-radius: 14px;
+        overflow: hidden;
+        padding: 0;
+    }
+
+    .ant-modal-body {
+        padding: 18px 22px 22px;
+    }
+}
+
+.exam-request-modal-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+
+    .anticon {
+        font-size: 18px;
+        opacity: 0.95;
+    }
+}
+
+.exam-request-modal-count {
+    margin-left: 4px;
+    padding: 2px 10px;
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.exam-request-modal-content {
+    max-height: 500px;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: var(--exam-request-scrollbar);
+        border-radius: 3px;
+        transition: background 0.2s ease;
+
+        &:hover {
+            background: var(--exam-request-scrollbar-hover);
+        }
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .exam-request-panel-container,
+    .exam-request-panel-minimized,
+    .exam-request-panel-expanded,
+    .exam-request-btn-small,
+    .exam-request-btn {
+        animation: none;
+        transition: none;
+    }
+}

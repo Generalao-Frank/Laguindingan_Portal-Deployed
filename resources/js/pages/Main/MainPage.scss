@@ -1,0 +1,132 @@
+
+$portal-primary: #2e3192;
+
+.main-loading {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background: #f4f5f9;
+
+    &__card {
+        width: 100%;
+        max-width: 420px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 32px 28px 24px;
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    &__hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 8px;
+    }
+
+    &__logo {
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 3px solid #e8ebfb;
+        box-shadow: 0 8px 20px rgba(46, 49, 146, 0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 6px;
+
+        img {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+        }
+    }
+
+    &__kicker {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: #e8ebfb;
+        color: $portal-primary;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    &__title.ant-typography {
+        margin: 2px 0 0;
+        color: #1a1d2e;
+    }
+
+    &__greeting.ant-typography {
+        color: #6b7280;
+        font-size: 13.5px;
+    }
+
+    &__status {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 16px;
+        border-radius: 14px;
+        background: #f8f9fd;
+        border: 1px solid #eef0f4;
+
+        .ant-progress {
+            margin: 4px 0 0;
+        }
+    }
+
+    &__tip {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        .ant-typography {
+            color: #374151;
+            font-size: 13px;
+        }
+    }
+
+    &__spinner {
+        color: $portal-primary;
+        font-size: 16px;
+    }
+
+    &__meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .ant-typography {
+            color: #9ca3af;
+            font-size: 12px;
+        }
+    }
+
+    &__footer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        color: #9ca3af;
+        font-size: 12.5px;
+
+        .anticon {
+            color: #16a34a;
+        }
+
+        .ant-typography {
+            color: #9ca3af;
+            font-size: 12.5px;
+        }
+    }
+}

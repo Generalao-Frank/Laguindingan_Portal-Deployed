@@ -1,0 +1,121 @@
+/* ─── Student Directory Page ───────────────────────────────────────────── */
+/* All styles are handled by global _list-components.scss and _app_portal.scss */
+/* This file maintains namespace consistency for page-specific overrides */
+
+.student-directory {
+    --control-border: rgba(71, 85, 105, 0.88);
+    --control-surface: rgba(15, 23, 42, 0.88);
+    --control-text: #e2e8f0;
+    --control-muted: rgba(226, 232, 240, 0.64);
+    --control-hover-border: rgba(96, 165, 250, 0.52);
+}
+
+/* ─── Light Theme ──────────────────────────────────────────────────────── */
+
+body.portal-theme--light {
+    .student-directory {
+        --control-border: rgba(214, 224, 238, 0.92);
+        --control-surface: #ffffff;
+        --control-text: #1f2937;
+        --control-muted: #64748b;
+        --control-hover-border: rgba(191, 219, 254, 0.96);
+    }
+}
+
+/* ─── Dark Theme ───────────────────────────────────────────────────────── */
+
+body.portal-theme--dark {
+    .student-directory {
+        --control-border: rgba(71, 85, 105, 0.88);
+        --control-surface: rgba(15, 23, 42, 0.88);
+        --control-text: #e2e8f0;
+        --control-muted: rgba(226, 232, 240, 0.64);
+        --control-hover-border: rgba(96, 165, 250, 0.52);
+    }
+}
+
+/* ─── Theme-aware row bits ─────────────────────────────────────────────── */
+
+.student-directory {
+    /* Clickable student name */
+    .student-row__name--link {
+        border: 0;
+        background: transparent;
+        padding: 0;
+        font: inherit;
+        font-weight: 600;
+        color: var(--app-card-title, var(--text-dark, #0f172a));
+        cursor: pointer;
+        text-align: left;
+        transition: color 140ms ease;
+
+        &:hover {
+            color: var(--brand-500, #2196f3);
+            text-decoration: underline;
+        }
+    }
+
+    /* Department tag — uses global brand tokens (was antd color="blue") */
+    .student-row__dept-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        background: rgba(33, 150, 243, 0.12);
+        color: var(--brand-700, #1769aa);
+        border: 1px solid rgba(33, 150, 243, 0.18);
+        white-space: nowrap;
+    }
+
+    /* Quick "Message" action — brand-outlined pill that opens a private chat */
+    .student-row__msg-btn.ant-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 32px;
+        padding: 0 14px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--brand-500, #2196f3);
+        background: rgba(33, 150, 243, 0.1);
+        border: 1px solid rgba(33, 150, 243, 0.28);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        transition: background 0.18s ease, border-color 0.18s ease,
+            color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+
+        &:hover:not(:disabled) {
+            color: #fff;
+            background: var(--brand-500, #2196f3);
+            border-color: transparent;
+            box-shadow: 0 6px 16px rgba(33, 150, 243, 0.36);
+            transform: translateY(-1px);
+        }
+
+        &:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* Collapse to an icon-only round button when space is tight */
+        @media (max-width: 720px) {
+            padding: 0;
+            width: 32px;
+            gap: 0;
+
+            span:not(.anticon) {
+                display: none;
+            }
+        }
+    }
+}
+
+body.portal-theme--dark .student-directory {
+    .student-row__dept-tag {
+        background: rgba(96, 165, 250, 0.18);
+        color: #93c5fd;
+        border-color: rgba(96, 165, 250, 0.28);
+    }
+}

@@ -1,0 +1,42 @@
+.theme-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    transition: all 0.2s ease;
+
+    &.ant-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &.ant-avatar-string {
+        font-weight: 600;
+    }
+
+    .anticon {
+        font-size: inherit;
+    }
+}
+
+body.portal-theme--dark .theme-avatar {
+    --avatar-bg: #1e3a5f;
+}
+
+body.portal-theme--light .theme-avatar {
+    --avatar-bg: #0a66c2;
+}
+
+body.portal-theme--translucent .theme-avatar {
+    --avatar-bg: #1677ff;
+}
+
+.theme-avatar:hover {
+    opacity: 0.85;
+    transform: scale(1.02);
+}
+
+.theme-avatar[style*="cursor: pointer"]:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}

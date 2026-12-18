@@ -1,0 +1,40 @@
+@keyframes slideInRight {
+    from {
+        transform: translateY(-50%) translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(-50%) translateX(0);
+        opacity: 1;
+    }
+}
+
+.exam-request-panel-container {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 999;
+    animation: slideInRight 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.exam-request-panel-minimized {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+        transform: scale(1.1);
+    }
+}
+
+.exam-request-panel-expanded {
+    width: 380px;
+    max-height: 600px;
+    display: flex;
+    flex-direction: column;
+}

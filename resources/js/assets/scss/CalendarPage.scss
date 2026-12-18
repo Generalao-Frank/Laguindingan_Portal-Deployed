@@ -1,0 +1,353 @@
+.calendar-page {
+    .calendar-page__full {
+        width: 100%;
+    }
+
+    /* KPI stat row */
+    .calendar-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 16px;
+    }
+
+    .calendar-stat {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--app-card-border, rgba(148, 163, 184, 0.18));
+        background: var(--app-card-bg, #fff);
+        transition: transform 0.12s ease, box-shadow 0.15s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(2, 6, 23, 0.1);
+        }
+
+        &__icon {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            font-size: 19px;
+            flex-shrink: 0;
+            color: var(--stat-color, #2196f3);
+            background: color-mix(in srgb, var(--stat-color, #2196f3) 14%, transparent);
+        }
+
+        &__body {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+            min-width: 0;
+        }
+
+        &__value {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--app-card-title, inherit);
+        }
+
+        &__label {
+            font-size: 12px;
+            color: var(--text-muted, #94a3b8);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    /* Calendar + right rail layout */
+    .calendar-page__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 16px;
+        align-items: start;
+    }
+
+    .calendar-page__cal {
+        border-radius: 16px;
+        border: 1px solid var(--app-card-border, rgba(148, 163, 184, 0.18));
+        background: var(--app-card-bg, #fff);
+
+        .ant-picker-calendar { background: transparent; }
+    }
+
+    /* Right rail */
+    .calendar-rail {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        position: sticky;
+        top: 16px;
+
+        &__card {
+            border-radius: 16px;
+            border: 1px solid var(--app-card-border, rgba(148, 163, 184, 0.18));
+            background: var(--app-card-bg, #fff);
+
+            .ant-card-head { min-height: auto; padding: 12px 16px; }
+            .ant-card-body { padding: 14px 16px; }
+        }
+
+        &__title {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--app-card-title, inherit);
+
+            .anticon { color: var(--brand-500, #2196f3); }
+        }
+
+        &__loading {
+            display: grid;
+            place-items: center;
+            min-height: 90px;
+        }
+    }
+
+    /* Legend */
+    .calendar-legend {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 14px;
+
+        &__item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            color: var(--app-card-text, #475569);
+        }
+
+        &__dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+    }
+
+    @media (max-width: 1100px) {
+        .calendar-page__grid {
+            grid-template-columns: 1fr;
+        }
+        .calendar-rail {
+            position: static;
+        }
+    }
+
+    @media (max-width: 720px) {
+        .calendar-stats {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    .calendar-page__loading {
+        display: grid;
+        place-items: center;
+        min-height: 320px;
+    }
+
+    /* Compact custom calendar header */
+    .cal-hdr {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 4px 4px 12px;
+
+        &__nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        &__label {
+            font-size: 15px;
+            font-weight: 700;
+            min-width: 130px;
+            text-align: center;
+            color: var(--app-card-title, inherit);
+        }
+    }
+
+    /* Capped item count means no inner scroll — just clip any overflow. */
+    .ant-picker-calendar-date-content {
+        height: auto;
+        min-height: 22px;
+        max-height: 76px;
+        overflow: hidden;
+    }
+
+    .ant-picker-calendar-date {
+        margin: 0 4px !important;
+    }
+
+    /* Day-cell event list — capped to a few items, no inner scroll */
+    .cal-cell {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .cal-evt {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+
+        &__dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        &__txt {
+            font-size: 11px;
+            line-height: 1.4;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--app-card-text, #475569);
+        }
+    }
+
+    .cal-cell__more {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--brand-500, #2196f3);
+        margin-left: 13px;
+    }
+}
+
+/* Agenda list */
+.calendar-agenda {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    &__item {
+        appearance: none;
+        width: 100%;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        cursor: pointer;
+        border: 1px solid var(--app-card-border, rgba(148, 163, 184, 0.18));
+        background: var(--app-card-bg, rgba(148, 163, 184, 0.04));
+        transition: border-color 0.15s ease, transform 0.12s ease,
+            box-shadow 0.15s ease;
+
+        > .anticon {
+            font-size: 16px;
+            color: var(--brand-500, #2196f3);
+            flex-shrink: 0;
+        }
+
+        &:hover {
+            transform: translateY(-1px);
+            border-color: color-mix(in srgb, var(--brand-500, #2196f3) 45%, transparent);
+            box-shadow: 0 6px 16px rgba(2, 6, 23, 0.12);
+        }
+
+        &--session > .anticon { color: #16a34a; }
+    }
+
+    &__rail {
+        width: 4px;
+        align-self: stretch;
+        min-height: 34px;
+        border-radius: 999px;
+        flex-shrink: 0;
+    }
+
+    &__when {
+        flex-shrink: 0;
+        font-size: 11.5px;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 999px;
+        white-space: nowrap;
+        color: var(--brand-500, #2196f3);
+        background: color-mix(in srgb, var(--brand-500, #2196f3) 14%, transparent);
+
+        &--overdue {
+            color: #ef4444;
+            background: color-mix(in srgb, #ef4444 16%, transparent);
+        }
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        min-width: 0;
+        flex: 1;
+    }
+
+    &__title {
+        font-weight: 700;
+        color: var(--app-card-title, inherit);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    &__meta {
+        font-size: 12px;
+        color: var(--text-muted, #94a3b8);
+    }
+}
+
+/* ── Day popover (click a date) ──────────────────────────────────── */
+.cal-popover {
+    .ant-popover-inner-content { padding: 8px; }
+
+    .cal-pop__head {
+        font-size: 13px;
+        font-weight: 800;
+        padding: 4px 8px 8px;
+        color: var(--app-card-title, inherit);
+    }
+
+    .cal-pop__list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 320px;
+        overflow-y: auto;
+        width: 300px;
+        max-width: 80vw;
+        padding-right: 2px;
+    }
+}
+
+/* Global tag chip (replaces antd <Tag> in the day popover) */
+.cal-tag {
+    flex-shrink: 0;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+
+/* Full-screen month grid: give day cells more room */
+.calendar-page .ant-picker-calendar-date-content {
+    max-height: 110px;
+}
+.calendar-page .ant-picker-cell .cal-cell {
+    cursor: pointer;
+}

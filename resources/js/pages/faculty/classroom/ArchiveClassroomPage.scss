@@ -1,0 +1,80 @@
+/* ─── Archive Board Styles ───────────────────────────────────────────────────── */
+.archive-board {
+    &__filters {
+        display: flex;
+        gap: 16px;
+        margin: 20px 0;
+        padding: 16px;
+        background: var(--app-card-bg, rgba(15, 23, 42, 0.78));
+        border: 1px solid var(--app-card-border, rgba(255, 255, 255, 0.08));
+        border-radius: 12px;
+        backdrop-filter: blur(14px);
+    }
+
+    &__filter-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        .ant-input {
+            height: 36px;
+            background: rgba(15, 23, 42, 0.88);
+            border-color: rgba(71, 85, 105, 0.88);
+            color: var(--app-card-text, #e2e8f0);
+
+            &:hover,
+            &:focus {
+                border-color: rgba(96, 165, 250, 0.52);
+            }
+        }
+    }
+}
+
+/* ─── Responsive Design ─────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .archive-board__filters {
+        flex-direction: column;
+
+        .archive-board__filter-item .ant-input {
+            width: 100%;
+        }
+    }
+}
+
+/* ─── Light Theme ──────────────────────────────────────────────────────── */
+
+body.portal-theme--light {
+    .archive-board__filter-item .ant-input {
+        background: #ffffff;
+        border-color: rgba(214, 224, 238, 0.92);
+        color: #1f2937;
+
+        &:hover,
+        &:focus {
+            border-color: rgba(191, 219, 254, 0.96);
+        }
+
+        &::placeholder {
+            color: #64748b;
+        }
+    }
+}
+
+/* ─── Dark Theme ───────────────────────────────────────────────────────── */
+
+body.portal-theme--dark {
+    .archive-board__filter-item .ant-input {
+        background: rgba(15, 23, 42, 0.88);
+        border-color: rgba(71, 85, 105, 0.88);
+        color: #e2e8f0;
+
+        &:hover,
+        &:focus {
+            border-color: rgba(96, 165, 250, 0.52);
+        }
+
+        &::placeholder {
+            color: rgba(226, 232, 240, 0.64);
+        }
+    }
+}

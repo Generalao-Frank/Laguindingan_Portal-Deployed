@@ -1,0 +1,98 @@
+$student-primary: #2e3192;
+
+.pwa-install-modal {
+    .ant-modal-content {
+        border-radius: 18px;
+        padding: 24px 20px 16px;
+    }
+}
+
+.pwa-install {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    &__hero {
+        text-align: center;
+
+        img {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            margin-bottom: 8px;
+        }
+
+        h4.ant-typography {
+            margin: 0 0 4px;
+        }
+    }
+
+    &__benefits {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    &__benefit {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: #f8f9fd;
+        border: 1px solid #eef0f4;
+
+        > div {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+
+            strong {
+                font-size: 13px;
+                color: #1a1d2e;
+            }
+
+            span {
+                font-size: 12px;
+                color: #6b7280;
+            }
+        }
+    }
+
+    &__benefit-icon {
+        flex-shrink: 0;
+        width: 34px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: #e8ebfb;
+        color: $student-primary;
+        font-size: 16px;
+    }
+
+    &__steps {
+        font-size: 13px;
+
+        ol {
+            margin: 6px 0 0;
+            padding-left: 20px;
+            color: #374151;
+
+            li {
+                margin-bottom: 4px;
+
+                .anticon {
+                    color: $student-primary;
+                }
+            }
+        }
+    }
+
+    &__actions {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+}

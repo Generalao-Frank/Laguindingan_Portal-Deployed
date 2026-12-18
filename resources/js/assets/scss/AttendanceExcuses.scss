@@ -1,0 +1,99 @@
+/* ── Attendance Excuses drawer ──────────────────────────────────────────
+   Theme-aware via the CSS tokens defined in _app_portal.scss. */
+
+.attendance-excuses {
+    &__title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &__title-icon {
+        font-size: 20px;
+        color: var(--brand-500, #1890ff);
+    }
+
+    &__title-text {
+        font-weight: 700;
+        color: var(--app-card-title, inherit);
+    }
+
+    &__title-sub {
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--text-muted, rgba(100, 116, 139, 0.9));
+    }
+
+    &__filter {
+        margin-bottom: 16px;
+    }
+
+    &__loading,
+    &__empty {
+        display: grid;
+        place-items: center;
+        min-height: 220px;
+    }
+
+    &__item.ant-list-item {
+        padding: 16px;
+        margin-bottom: 12px;
+        border-radius: 14px;
+        border: 1px solid var(--app-card-border, rgba(148, 163, 184, 0.18));
+        background: var(--app-card-bg, #ffffff);
+    }
+
+    &__item-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+
+    &__student {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    &__student-name {
+        font-weight: 600;
+        color: var(--app-card-title, inherit);
+    }
+
+    &__date {
+        font-size: 12px;
+        color: var(--text-muted, rgba(100, 116, 139, 0.9));
+    }
+
+    &__status {
+        white-space: nowrap;
+    }
+
+    &__reason {
+        margin-bottom: 10px !important;
+        color: var(--app-card-muted, inherit);
+    }
+
+    &__attachment {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    &__review-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        font-size: 12px;
+    }
+
+    &__actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+    }
+}
