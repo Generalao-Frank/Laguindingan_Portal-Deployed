@@ -251,68 +251,7 @@ public function check(Request $request)
  */
 private function runIdentityOcr(string $imagePath): string
 {
-    $binary   = config('services.tesseract.path') ?: 'C:/Program Files/Tesseract-OCR/tesseract.exe';
-    $tessdata = config('services.tesseract.tessdata') ?: 'C:/Program Files/Tesseract-OCR/tessdata';
-
-    $ocrPath = $imagePath;
-    $tmpFile = null;
-
-    // ✅ Crop header band (Name, Roll No, LRN, Paper) ug i-upscale 2x
-    if (extension_loaded('gd')) {
-        $info = @getimagesize($imagePath);
-        if ($info) {
-            [$width, $height] = $info;
-
-            $cropX      = 0; // full width para dili maputol ang "Roll No:" sa wala
-            $cropY      = (int) round($height * 0.075);
-            $cropWidth  = $width;
-            $cropHeight = (int) round($height * 0.12);
-
-            $src = @imagecreatefromstring(file_get_contents($imagePath));
-            if ($src) {
-                $dst = imagecreatetruecolor($cropWidth, $cropHeight);
-                $white = imagecolorallocate($dst, 255, 255, 255);
-                imagefill($dst, 0, 0, $white);
-                imagecopy($dst, $src, 0, 0, $cropX, $cropY, $cropWidth, $cropHeight);
-
-                $scaled = imagescale($dst, $cropWidth * 2, $cropHeight * 2, IMG_BICUBIC);
-                $tmpFile = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'ocr_header_' . uniqid() . '.png';
-                imagepng($scaled ?: $dst, $tmpFile);
-
-                imagedestroy($src);
-                imagedestroy($dst);
-                if ($scaled) imagedestroy($scaled);
-
-                if (file_exists($tmpFile)) {
-                    $ocrPath = $tmpFile;
-                }
-            }
-        }
-    }
-
-    $process = new \Symfony\Component\Process\Process([
-        $binary,
-        $ocrPath,
-        'stdout',
-        '--psm', '6',
-        '--tessdata-dir', $tessdata,
-        '-l', 'eng',
-    ]);
-    $process->setTimeout(20);
-    $process->run();
-
-    if ($tmpFile && file_exists($tmpFile)) {
-        @unlink($tmpFile);
-    }
-
-    if (!$process->isSuccessful()) {
-        Log::warning('[AnswerSheet OCR] failed', [
-            'error' => $process->getErrorOutput(),
-        ]);
-        return '';
-    }
-
-    return $process->getOutput();
+    return \App\Support\HeaderOcr::read($imagePath);
 }
 
 private function preview(array $grid, array $optionRows, array $manual, $student = null)

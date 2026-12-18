@@ -2672,6 +2672,14 @@ private function autoScoreAnswerSheet($classwork, $student, $imageFile): array
         'ocr_text'     => $ocrText,
     ]);
 
+    // ✅ Mas saligan: kung ang LRN sa naka-login nga student makita sa OCR text, aduna na tay match
+    if (!$ocrLrn && $student->lrn) {
+        $ocrDigits = preg_replace('/\D/', '', $normalized);
+        if (str_contains($ocrDigits, $student->lrn)) {
+            $ocrLrn = $student->lrn;
+        }
+    }
+
     // 5️⃣ Validate Identity — LRN ang unahon (kay 12-digit mas klaro kaysa 4-digit Roll No)
     if ($ocrLrn) {
         $paperStudent = \App\Models\Students::where('lrn', $ocrLrn)->first();
@@ -2688,6 +2696,9 @@ private function autoScoreAnswerSheet($classwork, $student, $imageFile): array
             return ['error' => "Wrong paper! This paper belongs to Roll No {$ocrRoll}, not yours ({$student->roll_number})."];
         }
     } else {
+        if (trim($ocrText) === '') {
+            return ['error' => 'The server could not run OCR (Tesseract is not installed or is not configured). Please tell your teacher.'];
+        }
         return ['error' => 'Could not read Roll No or LRN from the paper. Make sure the header is clear.'];
     }
 
@@ -2785,70 +2796,7 @@ private function autoScoreAnswerSheet($classwork, $student, $imageFile): array
  */
 private function runTesseractOcr(string $imagePath): string
 {
-    $binary   = config('services.tesseract.path') ?: 'C:/Program Files/Tesseract-OCR/tesseract.exe';
-    $tessdata = config('services.tesseract.tessdata') ?: 'C:/Program Files/Tesseract-OCR/tessdata';
-
-    $ocrPath = $imagePath;
-    $tmpFile = null;
-
-    // ✅ Crop top 40% sa image ug i-upscale 2x para klaro ang header sa Tesseract
-        if (extension_loaded('gd')) {
-        $info = @getimagesize($imagePath);
-        if ($info) {
-            [$width, $height] = $info;
-
-            // ✅ Crop header band lang (7.5% to 19.5% sa height) — naa dinhi ang Name/Roll/LRN/Paper
-            // ✅ Full width (cropX = 0) para dili maputol ang "Roll No:" sa wala (left: 14mm = 6.67%)
-            $cropX      = 0;
-            $cropY      = (int) round($height * 0.075);
-            $cropWidth  = $width;
-            $cropHeight = (int) round($height * 0.12);
-
-            $src = @imagecreatefromstring(file_get_contents($imagePath));
-            if ($src) {
-                $dst = imagecreatetruecolor($cropWidth, $cropHeight);
-                $white = imagecolorallocate($dst, 255, 255, 255);
-                imagefill($dst, 0, 0, $white);
-                imagecopy($dst, $src, 0, 0, $cropX, $cropY, $cropWidth, $cropHeight);
-
-                $scaled = imagescale($dst, $cropWidth * 2, $cropHeight * 2, IMG_BICUBIC);
-                $tmpFile = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'ocr_header_' . uniqid() . '.png';
-                imagepng($scaled ?: $dst, $tmpFile);
-
-                imagedestroy($src);
-                imagedestroy($dst);
-                if ($scaled) imagedestroy($scaled);
-
-                if (file_exists($tmpFile)) {
-                    $ocrPath = $tmpFile;
-                }
-            }
-        }
-    }
-
-    $process = new \Symfony\Component\Process\Process([
-        $binary,
-        $ocrPath,
-        'stdout',
-        '--psm', '6',
-        '--tessdata-dir', $tessdata,
-        '-l', 'eng',
-    ]);
-    $process->setTimeout(20);
-    $process->run();
-
-    if ($tmpFile && file_exists($tmpFile)) {
-        @unlink($tmpFile);
-    }
-
-    if (!$process->isSuccessful()) {
-        \Illuminate\Support\Facades\Log::warning('[StudentTurnIn OCR] failed', [
-            'error' => $process->getErrorOutput(),
-        ]);
-        return '';
-    }
-
-    return $process->getOutput();
+    return \App\Support\HeaderOcr::read($imagePath);
 }
     public function storeStudentWorkLink(Request $request)
     {
